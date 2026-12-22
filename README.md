@@ -4,6 +4,8 @@ A fast wallpaper picker for Wayland. Press a key and a strip of slanted cards
 unfolds across the screen, with the focused wallpaper shown full-screen behind it.
 Scroll, click, done.
 
+![wallstrip: a strip of slanted wallpaper cards over a full-screen preview of the focused one](docs/screenshot.jpg)
+
 - **Fast to open**: the first frame is on screen in about 10–20 ms on a 2015 laptop CPU.
   No GTK, no Qt, no GPU context, no keymap compilation.
 - **Live preview**: the focused wallpaper fills the screen behind the strip and
