@@ -1,0 +1,3 @@
+# Built for this machine only (AVX2 vectorises the pixel loops).
+[build]
+rustflags = ["-C", "target-cpu=native"]

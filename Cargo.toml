@@ -1,0 +1,33 @@
+[package]
+name = "wallstrip"
+version = "0.1.0"
+edition = "2024"
+description = "A fast wallpaper picker for Wayland: a strip of slanted cards over a live full-screen preview"
+license = "MIT"
+repository = "https://github.com/Vanago-official/wallstrip"
+readme = "README.md"
+keywords = ["wayland", "wallpaper", "hyprland", "layer-shell"]
+categories = ["gui"]
+
+[dependencies]
+fast_image_resize = "6.2.0"
+image = { version = "0.25.10", default-features = false, features = ["jpeg", "png", "webp", "gif", "bmp"] }
+libc = "0.2.192"
+smithay-client-toolkit = { version = "0.21", default-features = false, features = ["calloop"] }
+# Already in the tree through `image`: used directly to decode previews straight to BGRA.
+zune-core = { version = "0.5.5", default-features = false }
+zune-jpeg = "0.5.17"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# Quick optimized builds while iterating: cargo build --profile fast
+[profile.fast]
+inherits = "release"
+lto = false
+codegen-units = 16
+incremental = true
